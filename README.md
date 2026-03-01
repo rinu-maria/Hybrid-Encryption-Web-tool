@@ -1,6 +1,37 @@
 # 🔐 Hybrid Encryption Web Application
 
 ---
+## What This Tool Does
+
+This web application allows users to:
+
+Encrypt any file using AES-256
+
+Secure the AES key using RSA-2048
+
+Download encrypted outputs
+
+Decrypt files only when correct key files are provided
+
+It demonstrates how Hybrid Encryption works in a practical file-processing environment.
+
+---
+
+## Objective
+
+The goal of this project is to demonstrate:
+
+1.The practical implementation of hybrid cryptography
+
+2.The difference between symmetric and asymmetric encryption
+
+3.How secure key wrapping works
+
+4.How encrypted file exchange systems operate
+
+This project simulates how secure systems protect files before storage or transfer.
+
+---
 
 ## Hybrid Encryption
 
@@ -168,12 +199,16 @@ http://127.0.0.1:5000
 
 ## Project Structure
 
+```
 Hybrid-Encryption-Web-Tool/
 │
 ├── templates/
+│   ├── home.html
+│   ├── encrypt.html
+│   └── decrypt.html
+│
 ├── app.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-
----
+```
