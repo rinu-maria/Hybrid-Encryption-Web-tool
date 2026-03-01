@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hybrid Encryption Tool</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #dbe4ff);
+        }
+
+        .header {
+            padding: 30px;
+            text-align: center;
+            font-size: 34px;
+            font-weight: 600;
+            color: #2d2d2d;
+        }
+
+        .main {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: flex-start;
+            padding: 50px 80px;
+            gap: 60px;
+        }
+
+        .card {
+            flex: 1;
+            background: white;
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        input[type="file"] {
+            font-size: 16px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        button {
+            font-size: 18px;
+            padding: 14px;
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            background: #4f6cff;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3c54cc;
+        }
+
+        label {
+            font-size: 16px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        @media (max-width: 900px) {
+            .main {
+                flex-direction: column;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    🔐 Hybrid Encryption Tool
+</div>
+
+<div class="main">
+
+    <div class="card">
+        <h2>Encrypt File</h2>
+        <form action="/encrypt" method="post" enctype="multipart/form-data">
+            <label>Select file to encrypt</label>
+            <input type="file" name="file" required>
+            <button type="submit">Encrypt & Download</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Decrypt File</h2>
+        <form action="/decrypt" method="post" enctype="multipart/form-data">
+            <label>Encrypted file (.enc)</label>
+            <input type="file" name="enc_file" required>
+
+            <label>Encrypted key (.key)</label>
+            <input type="file" name="key_file" required>
+
+            <label>IV file (.iv)</label>
+            <input type="file" name="iv_file" required>
+
+            <button type="submit">Decrypt & Download</button>
+        </form>
+    </div>
+
+</div>
+
+<div class="footer">
+    AES-256 + RSA-2048 Hybrid Encryption Demo
+</div>
+
+</body>
+</html>
